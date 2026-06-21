@@ -513,12 +513,12 @@ const PDFMerger = () => {
       {/* Footer */}
       <footer className={`w-full py-6 text-center ${borderColor} border-t`}>
         <a 
-          href="https://instagram.com/hemanshu.sonar" 
+          href="https://www.linkedin.com/in/hemanshusonar" 
           target="_blank" 
           rel="noopener noreferrer"
           className={`text-xs ${theme === 'dark' ? 'text-gray-700 hover:text-gray-400' : 'text-gray-400 hover:text-gray-700'} transition-colors inline-flex items-center gap-1.5`}
         >
-          Coded by <span className="font-medium">@hemanshu.sonar</span>
+          Coded by <span className="font-medium">@hemanshusonar</span>
         </a>
       </footer>
 
