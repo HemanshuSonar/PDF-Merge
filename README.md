@@ -74,4 +74,4 @@ npm start
 
 ---
 
-Built by **[@Hemanshu](https://instagram.com/hemanshu.sonar)** as part of **Learning**.
+Built by **[@Hemanshu](https://www.linkedin.com/in/hemanshusonar)** as part of **Learning**.
