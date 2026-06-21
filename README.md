@@ -6,10 +6,6 @@ Just fast, local merging.
 
 ---
 
-## 🚀 Live Demo
-
----
-
 ## ✨ Features
 - Combine up to **15 PDFs** at once, with a **150MB** total limit
 - Drag and drop files into the app
