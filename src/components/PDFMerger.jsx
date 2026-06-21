@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef, useEffect, useCallback } from 'react';
 import { Upload, X, GripVertical, Download, FileText, Check, AlertCircle, Sun, Moon, Trash2, Share2 } from 'lucide-react';
 import * as pdfjsLib from 'pdfjs-dist';
 import { jsPDF } from 'jspdf';
@@ -36,13 +36,13 @@ const PDFMerger = () => {
     };
     window.addEventListener('keydown', handleKeyPress);
     return () => window.removeEventListener('keydown', handleKeyPress);
-  }, [files, isProcessing]);
+  }, [files, isProcessing, mergePDFs]);
 
   // Load recent files from localStorage
   useEffect(() => {
     const recent = localStorage.getItem('recentMerge');
     if (recent) {
-      const data = JSON.parse(recent);
+      JSON.parse(recent);
       // Could show a "Load recent" option
     }
   }, []);
@@ -183,7 +183,7 @@ const PDFMerger = () => {
     setDraggedIndex(null);
   };
 
-  const mergePDFs = async () => {
+  const mergePDFs = useCallback(async () => {
     if (files.length < 2) return;
 
     setIsProcessing(true);
@@ -253,7 +253,7 @@ const PDFMerger = () => {
       setError('Failed to merge PDFs. Please try again.');
       setIsProcessing(false);
     }
-  };
+  }, [files, fileName]);
 
   const shareResult = async () => {
     const text = `I just merged ${files.length} PDFs using @Hemanshu's PDF Merger! 🚀`;
@@ -357,7 +357,7 @@ const PDFMerger = () => {
                 <div className={`mb-6 ${cardBg} rounded-2xl p-4 animate-fade-in`}>
                   <div className="flex justify-between items-center mb-2">
                     <span className="text-sm font-medium">Processing...</span>
-                    <span className="text-sm ${secondaryText}">{progress.current} / {progress.total}</span>
+                    <span className={`text-sm ${secondaryText}`}>{progress.current} / {progress.total}</span>
                   </div>
                   <div className={`w-full h-2 ${theme === 'dark' ? 'bg-gray-800' : 'bg-gray-200'} rounded-full overflow-hidden`}>
                     <div 
