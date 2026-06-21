@@ -63,7 +63,14 @@ Your files stay on your device.
 
 ## 📦 Installation
 ```bash
+# Clone the repo
+git clone https://github.com/HemanshuSonar/PDF-Merge.git
+
+# Install dependencies
+cd pdf-merger
 npm install
+
+# Run locally
 npm start
 ```
 
